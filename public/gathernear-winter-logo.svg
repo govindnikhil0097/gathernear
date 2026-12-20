@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 110" role="img" aria-labelledby="title desc">
+  <title id="title">GatherNear</title><desc id="desc">GatherNear logo with a GN monogram</desc>
+  <g transform="translate(5 5)">
+    <circle cx="50" cy="50" r="47" fill="#edf4f0"/>
+    <text x="50" y="64" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-2" fill="#163b2d">G<tspan fill="#c6283d">N</tspan></text>
+    <path d="m78 17 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#b7d9eb"/>
+  </g>
+  <text x="122" y="58" font-family="Manrope,Arial,sans-serif" font-size="52" font-weight="800" letter-spacing="-2" fill="#163b2d">gather<tspan fill="#c6283d">near</tspan></text>
+  <path d="M373 12c8 5 15 5 22 0m4 4c7 4 13 4 19 0" fill="none" stroke="#dcecf4" stroke-width="3" stroke-linecap="round"/>
+  <text x="124" y="84" font-family="Manrope,Arial,sans-serif" font-size="20" font-weight="500" letter-spacing=".1" fill="#78847d">Good company is closer than you think</text>
+</svg>

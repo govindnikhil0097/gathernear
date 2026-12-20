@@ -1,0 +1,68 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: GatherNear private sign-up API and DynamoDB storage.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    MemorySize: 128
+    Architectures:
+      - x86_64
+  Api:
+    Cors:
+      AllowMethods: "'OPTIONS,POST'"
+      AllowHeaders: "'Content-Type'"
+      AllowOrigin: "'*'"
+
+Resources:
+  GatherNearSignups:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: signupId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: signupId
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  GatherNearApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      EndpointConfiguration: REGIONAL
+
+  SubmitSignupFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Description: Validates and privately stores a GatherNear sign-up request.
+      Environment:
+        Variables:
+          SIGNUPS_TABLE: !Ref GatherNearSignups
+          ALLOWED_EVENT_IDS: e1,e2,e3,e4,e5,e6
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref GatherNearSignups
+      Events:
+        SubmitSignup:
+          Type: Api
+          Properties:
+            RestApiId: !Ref GatherNearApi
+            Path: /signups
+            Method: POST
+
+Outputs:
+  GatherNearApiUrl:
+    Description: API Gateway base URL for the frontend VITE_GATHERNEAR_API_URL setting.
+    Value: !Sub 'https://${GatherNearApi}.execute-api.${AWS::Region}.amazonaws.com/prod'
+  GatherNearSignupTable:
+    Description: DynamoDB table storing private demo sign-up requests.
+    Value: !Ref GatherNearSignups

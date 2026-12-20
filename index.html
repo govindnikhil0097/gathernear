@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff9f2" />
+    <meta name="description" content="Find a welcoming local gathering this Christmas with GatherNear." />
+    <title>GatherNear — Find your people this Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="snowfall" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="GatherNear home"><img src="/gathernear-winter-logo.svg" alt="GatherNear — Good company is closer than you think" /></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#gatherings">Find a gathering</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <button class="host-link" type="button" data-host-info><span>Host a gathering</span><i data-lucide="arrow-up-right"></i></button>
+      <button class="account-link" id="account-link" type="button">Sign up</button>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-star">✳</span> A little more together this season</div>
+          <h1 id="hero-title">Make room for<br /><em>one more.</em></h1>
+          <p class="hero-text">Christmas feels warmer when we share it. Find a friendly local gathering, meet kind people, and spend the day together.</p>
+          <div class="hero-actions">
+            <a href="#gatherings" class="button button-primary">Find your gathering <i data-lucide="arrow-down-right"></i></a>
+            <div class="hero-social-proof"><div class="avatar-stack" aria-hidden="true"><span>R</span><span>A</span><span>M</span><span>+</span></div><span>Small gatherings.<br /><strong>Real human connection.</strong></span></div>
+          </div>
+          <div class="hero-note"><i data-lucide="heart"></i><span>Come as you are. Bring a little kindness.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of friends sharing a festive meal">
+          <div class="art-sun"></div><div class="art-snow snow-one">✳</div><div class="art-snow snow-two">✳</div>
+          <div class="art-window"><div class="window-pane"></div><div class="window-pane"></div><div class="window-pane"></div><div class="window-pane"></div><div class="window-snow"></div></div>
+          <div class="plant plant-left"><span></span><span></span><span></span><i></i></div>
+          <div class="plant plant-right"><span></span><span></span><span></span><i></i></div>
+          <div class="table"></div>
+          <div class="person person-one"><div class="hair"></div><div class="face"></div><div class="body"></div><div class="arm"></div></div>
+          <div class="person person-two"><div class="hair"></div><div class="face"></div><div class="body"></div><div class="arm"></div></div>
+          <div class="person person-three"><div class="hair"></div><div class="face"></div><div class="body"></div><div class="arm"></div></div>
+          <div class="table-food food-one"></div><div class="table-food food-two"></div><div class="candle"><i></i></div>
+          <div class="art-caption"><span class="caption-sparkle">✳</span><span>There’s a seat<br />for you here.</span></div>
+          <div class="art-tag"><i data-lucide="map-pin"></i> Around your neighbourhood</div>
+        </div>
+        <div class="hero-bottom"><span>MADE FOR THE MOMENTS THAT MATTER</span><span class="hero-bottom-line"></span><span>JOY IS BETTER SHARED <i data-lucide="move-up-right"></i></span></div>
+      </section>
+
+      <section class="gatherings-section" id="gatherings" aria-labelledby="gatherings-title">
+        <div class="section-heading">
+          <div><div class="eyebrow muted"><span class="eyebrow-star">✳</span> Find your people</div><h2 id="gatherings-title">A place at the table<br />is waiting <em>for you.</em></h2></div>
+          <p>From a shared meal to a cosy movie night, find a gathering that feels right for you.</p>
+        </div>
+        <div class="search-panel">
+          <label class="search-field"><i data-lucide="map-pin"></i><span class="sr-only">Search area</span><input id="area-search" type="search" placeholder="Search by area or neighbourhood" autocomplete="off" /><span class="search-divider"></span><span class="sr-only">Filter by date</span><input id="date-search" type="date" lang="en-US" aria-label="Choose a gathering date" /></label>
+          <button class="button button-primary search-button" id="search-button" type="button">Find gatherings <i data-lucide="arrow-right"></i></button>
+        </div>
+        <div class="filter-row"><div class="filter-label"><i data-lucide="sliders-horizontal"></i> <span>Explore gatherings</span></div><div class="filter-chips" role="group" aria-label="Filter gatherings"><button class="filter-chip selected" data-filter="all" type="button">All gatherings <span>09</span></button><button class="filter-chip" data-filter="meal" type="button">Shared meals</button><button class="filter-chip" data-filter="volunteer" type="button">Volunteer friendly</button><button class="filter-chip" data-filter="quiet" type="button">Cosy & quiet</button><label class="verified-filter"><input id="verified-only" type="checkbox" /><span><i data-lucide="shield-check"></i> Verified communities</span></label></div><button class="sort-button" id="sort-button" type="button"><i data-lucide="arrow-down-wide-narrow"></i> Soonest first</button></div>
+        <div class="results-summary"><span id="results-count">Showing 9 gatherings</span><span>Fictional listings · no real events or hosts</span></div>
+        <div class="event-grid" id="event-grid" aria-live="polite"></div>
+        <nav class="pagination" id="pagination" aria-label="Gathering pages"></nav>
+        <div class="empty-state" id="empty-state" hidden><div class="empty-icon"><i data-lucide="map-pin"></i></div><h3>No gatherings in that area yet</h3><p>Try another neighbourhood or clear your search to see all gatherings.</p><button class="button button-outline" id="clear-search" type="button">Show all gatherings</button></div>
+        <div class="browse-note"><span class="browse-note-icon"><i data-lucide="sparkles"></i></span><span>Every gathering starts with a simple idea: <strong>no one should have to celebrate alone.</strong></span><a href="#how-it-works">How GatherNear works <i data-lucide="arrow-up-right"></i></a></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro"><div class="eyebrow"><span class="eyebrow-star">✳</span> Simple, safe, human</div><h2>It starts with<br /><em>showing up.</em></h2><p>You don’t need to know anyone. Just come as you are—we’ll help you find a welcoming place to spend the day.</p></div>
+        <div class="steps-list"><article class="step-card"><span class="step-num">01</span><span class="step-icon"><i data-lucide="search"></i></span><div><h3>Find a gathering</h3><p>Explore friendly local events and choose the one that feels right.</p></div><i class="step-arrow" data-lucide="arrow-up-right"></i></article><article class="step-card"><span class="step-num">02</span><span class="step-icon"><i data-lucide="send"></i></span><div><h3>Save your place</h3><p>Send a simple request. The host will follow up with the details.</p></div><i class="step-arrow" data-lucide="arrow-up-right"></i></article><article class="step-card"><span class="step-num">03</span><span class="step-icon"><i data-lucide="coffee"></i></span><div><h3>Share the moment</h3><p>Meet your neighbours and make a new memory together.</p></div><i class="step-arrow" data-lucide="arrow-up-right"></i></article></div>
+      </section>
+
+      <section class="host-cta"><div class="host-cta-sparkle">✳</div><div><div class="eyebrow light"><span class="eyebrow-star">✳</span> For community groups</div><h2>Saving a seat<br />starts with <em>you.</em></h2><p>Bring your neighbours together. Host a friendly gathering and help someone feel at home this Christmas.</p></div><button class="button button-light" type="button" data-host-info>Become a host <i data-lucide="arrow-up-right"></i></button><div class="host-cta-decoration decoration-one">✳</div><div class="host-cta-decoration decoration-two">✳</div></section>
+    </main>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="#home"><img src="/gathernear-winter-logo.svg" alt="GatherNear — Good company is closer than you think" /></a><p>Made with care for a season of togetherness.</p><div class="footer-meta"><span>© 2026 GatherNear</span><a href="#gatherings">Explore gatherings <i data-lucide="arrow-up-right"></i></a></div></footer>
+
+    <dialog class="event-dialog" id="event-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close event details"><i data-lucide="x"></i></button><div id="dialog-content"></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="host-modal" hidden><section class="host-modal-card" role="dialog" aria-modal="true" aria-labelledby="host-modal-title"><button class="dialog-close host-modal-close" type="button" aria-label="Close"><i data-lucide="x"></i></button><span class="modal-icon"><i data-lucide="heart-handshake"></i></span><div class="eyebrow muted">For community groups</div><h2 id="host-modal-title">Let’s make room<br />for one more.</h2><p>Host tools are coming soon. For this preview, we’re focusing on helping guests find a welcoming gathering and request a place.</p><button class="button button-primary host-modal-action" type="button">Got it <i data-lucide="heart"></i></button></section></div>
+    <div class="modal-backdrop" id="account-modal" hidden><section class="account-card" role="dialog" aria-modal="true" aria-labelledby="account-title"><div id="account-content"></div><aside class="account-visual" aria-label="Community members holding hands together"><img src="https://images.unsplash.com/photo-1641849460155-0d49150fa3d5?auto=format&amp;fit=crop&amp;fm=jpg&amp;w=2400&amp;q=92" alt="A group holding hands together on a beach at sunset" /></aside></section></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
